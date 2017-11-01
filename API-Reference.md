@@ -2,7 +2,8 @@ API
 ---
 #### renderer.SVGLayer(config)/.CanvasLayer(config):
 Creates SVG/Canvas layers respectively.
-SVGLayer takes only container CSS [[selector]] as an input, CanvasLayer takes [[Canvas Layer]] config object as an input, and returns [[Element|https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
+SVGLayer takes only container CSS [[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]] as an input, CanvasLayer takes [[Canvas Layer]] config object as an input, and returns [[Element|https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
+
 ```Javascript
    var SVGLayer = renderer.SVGLayer('#containerId')
    var canvasLayer = renderer.CanvasLayer('#containerId',config)
@@ -29,7 +30,7 @@ Creates element specified in the config. Takes [[config|https://github.com/I2Djs
 Creates elements, each for one data object, does not perform any join. Takes Config object, values can be access function which receives data object as argument ,index and returns [[Elements|https://github.com/I2Djs/I2D/wiki/API-Reference#elements]] instance.
 ```Javascript
    var data = [1,2,3]
-   var node = renderer.createEls({
+   var node = renderer.createEls(data, {
                   el:'rect',
                   attr:{
                       height:100,
@@ -42,27 +43,37 @@ Creates elements, each for one data object, does not perform any join. Takes Con
                   }
               })
 ```
-
-#### renderer.fetchEl(elementSelector)
-Fetches one node from parent. It takes simple CSS-Selector as a input and returns [[Element||https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
+#### renderer.fetchEl([[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]])
+Fetches one node from parent. It takes simple CSS-[[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]] as a input and returns [[Element||https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
 ```Javascript
    var node = renderer.fetchEl(selector)
 ```
-
-#### renderer.fetchEls(elementSelector)
-Fetches nodes from parent. It takes simple CSS-Selector as a input and returns [[Elements|https://github.com/I2Djs/I2D/wiki/API-Reference#elements]] instance.
+#### renderer.fetchEls([[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]])
+Fetches nodes from parent. It takes simple CSS-[[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]] as a input and returns [[Elements|https://github.com/I2Djs/I2D/wiki/API-Reference#elements]] instance.
 ```Javascript
    var nodes = renderer.fetchEl(selector)
 ```
+#### element.setAttr()
+Sets attribute-value to the element. It takes either single key,value or an object with multiple key-value pairs.
+```Javascript
+   var nodes = element.setAttr(key,value);
+```
 
+#### element.setStyle()
+Sets Style-value to the element. It takes either single key,value pair or an object with multiple key-value pairs.
+```Javascript
+   var nodes = element.setStyle(key,value);
+```
 
 #### Element
 Element Instance is a virtual representation of single vDom node. It is an API interface to interact with vDom node.
-Element Instance has the following methode's defined.
-* [[setAttr]]
-* [[setStyle]]
-* [[fetchEl]]
-* [[fetchEls]]
+Element Instance has the following methodes defined.
+* [[createEl|https://github.com/I2Djs/I2Djs/wiki/API-Reference#renderercreateelconfig]]
+* [[createEls|https://github.com/I2Djs/I2Djs/wiki/API-Reference#renderercreateelsdataarray-config]]
+* [[setAttr|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementsetattr]]
+* [[setStyle|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementsetStyle]]
+* [[fetchEl|https://github.com/I2Djs/I2Djs/wiki/API-Reference#rendererfetchelselector]]
+* [[fetchEls|https://github.com/I2Djs/I2Djs/wiki/API-Reference/_edit#rendererfetchelsselector]]
 * [[join]]
 * [[on]] //for Events
 * [[animateTo]]
@@ -96,7 +107,7 @@ Below is the sample config object for creating Element.
                   }
               }
 ```
-###Selector
+#### Selector
 I2D supports simple css sectors.
 ```
 eg..: .className, #Id, elementName
