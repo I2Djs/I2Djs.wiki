@@ -65,6 +65,35 @@ Sets Style-value to the element. It takes either single key,value pair or an obj
    var nodes = element.setStyle(key,value);
 ```
 
+#### element.join()
+Accepts data array and elements selector, to perform join.
+```Javascript
+                #.join(data,'circle',{
+                         joinCond:function(d){
+                             return d.id;
+                         },
+                         action:{
+                             new:function(data){
+                                 this.createEls(data,{
+                                          el:'circle',
+                                          attr:{
+                                                 cx:function(d){return d.id*10},
+                                                 cy:function(d){return d.id*10},
+                                                 r:5
+                                          },
+                                          styles:{
+                                                 fillStyle:'red'
+                                          }
+                                }); 
+                          },
+                          obsolute:function(oldNodes,oldData){
+                               oldNodes.remove();
+                          }
+                     }
+                })
+            // update goes here
+```
+
 #### Element
 Element Instance is a virtual representation of single vDom node. It is an API interface to interact with vDom node.
 Element Instance has the following methodes defined.
@@ -74,7 +103,7 @@ Element Instance has the following methodes defined.
 * [[setStyle|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementsetStyle]]
 * [[fetchEl|https://github.com/I2Djs/I2Djs/wiki/API-Reference#rendererfetchelselector]]
 * [[fetchEls|https://github.com/I2Djs/I2Djs/wiki/API-Reference/_edit#rendererfetchelsselector]]
-* [[join]]
+* [[join|https://github.com/I2Djs/I2Djs/wiki/API-Reference/_edit#elementjoin]]
 * [[on]] //for Events
 * [[animateTo]]
 * [[node]] // to access dom
