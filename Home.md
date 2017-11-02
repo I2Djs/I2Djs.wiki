@@ -15,13 +15,13 @@ Download source code from below links
 * [i2d.js](https://raw.githubusercontent.com/I2djs/I2D/master/dist/i2d.js) 
 * [i2d.min.js](https://raw.githubusercontent.com/I2djs/I2D/master/dist/i2d.min.js) 
 
+Resources
+---
+[API reference](https://github.com/I2djs/I2D/wiki/API-Reference)
+
 ### Support & Compatibility
 I2D is implemented in ES2016. It supports Universal Module Definition(UMD)(AMD,CommonJS and vanilla environments) , based on the environment it can be imported accordingly.
 It is compatible with all modern browsers.
 
 ### Dependency
 I2D is an standalone library, not dependent on other 3rd party library.
-
-Resources
----
-[API reference](https://github.com/I2djs/I2D/wiki/API-Reference)
