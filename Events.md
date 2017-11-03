@@ -11,7 +11,7 @@ Accepts eventType and eventHandler as an arguments. Eventhandler receives data o
 SVGrenderer supports all events supported by the Dom.
 
 ### Canvas Events
-CanvasRenderer as of now only supports only below mentioned events. Will extend to support other Dom based events.
+CanvasRenderer as of now supports only below mentioned events. Will extend to support other Dom based events.
 #### Mouse events
 * click - To handle click events
 * dblclick  - To handle double click events
