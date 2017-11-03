@@ -58,14 +58,20 @@ Sets attribute-value to the element. It takes either single key,value or an obje
 ```Javascript
    var nodes = element.setAttr(key,value);
 ```
-
 #### element.setStyle()
 Sets Style-value to the element. It takes either single key,value pair or an object with multiple key-value pairs.
 ```Javascript
    var nodes = element.setStyle(key,value);
 ```
-
+#### element.on(eventType,eventHndlr)
+To attach event handlers on elements. More details [[on|https://github.com/I2Djs/I2Djs/wiki/Events#oneventtype-eventhandler]]
+```Javascript
+             element.on('click',function(data, event){ // if no data binded, then only event object.
+                this //this refers to the element context.
+             })
+```
 #### element.join()
+Join performs set operation between data objects and selected nodes. If  
 Accepts data array and elements selector, to perform join.
 ```Javascript
                 #.join(data,'circle',{
@@ -73,7 +79,7 @@ Accepts data array and elements selector, to perform join.
                              return d.id;
                          },
                          action:{
-                             new:function(data){
+                             enter: function(data){
                                  this.createEls(data,{
                                           el:'circle',
                                           attr:{
@@ -85,13 +91,15 @@ Accepts data array and elements selector, to perform join.
                                                  fillStyle:'red'
                                           }
                                 }); 
-                          },
-                          obsolute:function(oldNodes,oldData){
-                               oldNodes.remove();
-                          }
+                             },
+                             exit: function(exitData){
+                                 this.fetchEls('circle',exitData).remove();
+                             },
+                             retained: function(data) {
+                                 this.fetchEls('circle',data)
+                             }
                      }
                 })
-            // update goes here
 ```
 
 #### Element
@@ -104,7 +112,7 @@ Element Instance has the following methodes defined.
 * [[fetchEl|https://github.com/I2Djs/I2Djs/wiki/API-Reference#rendererfetchelselector]]
 * [[fetchEls|https://github.com/I2Djs/I2Djs/wiki/API-Reference/_edit#rendererfetchelsselector]]
 * [[join|https://github.com/I2Djs/I2Djs/wiki/API-Reference/_edit#elementjoin]]
-* [[on]] //for Events
+* [[on|https://github.com/I2Djs/I2Djs/wiki/Events#oneventtype-eventhandler]]
 * [[animateTo]]
 * [[node]] // to access dom
 * [[remove]]
