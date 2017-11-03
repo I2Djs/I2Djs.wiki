@@ -1,22 +1,23 @@
-## element.on(eventType, hndlr)
-Accepts eventType and handler as an arguments.
+## .on(eventType, eventHandler)
+Accepts eventType and eventHandler as an arguments. Eventhandler receives data object, if there is any data binded, and/or event object.
+
 ```Javascript
-   element.on('click',function(){
+   element.on('click',function(data, event){ // if no data binded, then only event object.
                 this //this refers to the element context.
              })
 ```
 
 ### SVG Events
-All the events supported by the Dom are being supported by this framework.
+SVGrenderer supports all events supported by the Dom.
 
 ### Canvas Events
-As of now only below events are being supported. Will extend to support other Dom based events.
-
+CanvasRenderer as of now only supports only below mentioned events. Will extend to support other Dom based events.
 #### Mouse events
-* click
-* dblclick
-* mouseover
-* mouseout
-* mousemove
-* mousedown
-* mouseup
+* click - To handle click events
+* dblclick  - To handle double click events
+* mouseover  - To handle mouseover events
+* mouseout  - To handle mouseout events
+* mousemove  - To handle mousemove events
+* mousedown  - To handle mousedown events
+* mouseup - To handle mouseup events
+
