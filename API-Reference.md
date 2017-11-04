@@ -70,6 +70,7 @@ To attach event handlers on elements. More details [[on|https://github.com/I2Djs
                 this //this refers to the element context.
              })
 ```
+
 #### element.join()
 Join performs set operation between data objects and selected nodes. If  
 Accepts data array and elements selector, to perform join.
@@ -102,6 +103,35 @@ Accepts data array and elements selector, to perform join.
                 })
 ```
 
+#### element.animateTo()
+Api to perform transition from current state to targeted state. It accepts config object with multiple parameters.
+
+* [[Duration]] - in milliseconds to perform the transition
+* [[easy]] - easing the transition
+* [[loop]] - Number of times animation should repeat.
+* [[direction]] - you can invert the transition i.e.. from specified Target to current state.
+* [[attr]] - Object with attribute key, value pairs.
+* [[styles]] - Object with styles key, value pairs.
+* [[end]] - call back function, will be called on completing the transition.
+
+```Javascript
+          circle.animateTo({
+               duration : 1000,
+               ease : 'easeInOutSin',
+               loop : 10,
+               direction : 'alternate'
+               attr : {
+                   r: 100
+               },
+               styles : {
+                   opacity: 0
+               },
+               end: function(){
+                   this.remove();
+               }
+           })
+```
+
 #### Element
 Element Instance is a virtual representation of single vDom node. It is an API interface to interact with vDom node.
 Element Instance has the following methodes defined.
@@ -113,7 +143,7 @@ Element Instance has the following methodes defined.
 * [[fetchEls|https://github.com/I2Djs/I2Djs/wiki/API-Reference/_edit#rendererfetchelsselector]]
 * [[join|https://github.com/I2Djs/I2Djs/wiki/API-Reference/_edit#elementjoin]]
 * [[on|https://github.com/I2Djs/I2Djs/wiki/Events#oneventtype-eventhandler]]
-* [[animateTo]]
+* [[animateTo|https://github.com/I2Djs/I2Djs/wiki/API-Reference/_edit#elementanimateto]]
 * [[node]] // to access dom
 * [[remove]]
 * [[removeChild]]
