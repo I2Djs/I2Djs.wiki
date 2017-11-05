@@ -54,12 +54,12 @@ Fetches nodes from parent. It takes simple CSS-[[selector|https://github.com/I2D
    var nodes = renderer.fetchEl(selector)
 ```
 #### element.setAttr()
-Sets attribute-value to the element. It takes either single key,value or an object with multiple key-value pairs.
+Sets attribute to the element. It takes either single key,value or an object with multiple key-value pairs.
 ```Javascript
    var nodes = element.setAttr(key,value);
 ```
 #### element.setStyle()
-Sets Style-value to the element. It takes either single key,value pair or an object with multiple key-value pairs.
+Sets style to the element. It takes either single key,value pair or an object with multiple key-value pairs.
 ```Javascript
    var nodes = element.setStyle(key,value);
 ```
@@ -132,6 +132,24 @@ Api to perform transition from current state to targeted state. It accepts confi
            })
 ```
 
+#### element.node()
+Api to fetch Dom node. Returns Dom object(SVG) and VDom node(Canvas).
+```Javascript
+   var node = element.node()
+```
+
+#### element.remove()
+Api to remove current element from the parent element.
+```Javascript
+       element.remove()
+```
+#### element.removeChild()
+Api to remove child from the parent element. Takes node instance as an argument.
+
+```Javascript
+       element.removeChild(elementChildInstance)
+```
+
 #### Element
 Element Instance is a virtual representation of single vDom node. It is an API interface to interact with vDom node.
 Element Instance has the following methodes defined.
@@ -140,14 +158,15 @@ Element Instance has the following methodes defined.
 * [[setAttr|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementsetattr]]
 * [[setStyle|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementsetStyle]]
 * [[fetchEl|https://github.com/I2Djs/I2Djs/wiki/API-Reference#rendererfetchelselector]]
-* [[fetchEls|https://github.com/I2Djs/I2Djs/wiki/API-Reference/_edit#rendererfetchelsselector]]
-* [[join|https://github.com/I2Djs/I2Djs/wiki/API-Reference/_edit#elementjoin]]
+* [[fetchEls|https://github.com/I2Djs/I2Djs/wiki/API-Reference#rendererfetchelsselector]]
+* [[join|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementjoin]]
 * [[on|https://github.com/I2Djs/I2Djs/wiki/Events#oneventtype-eventhandler]]
-* [[animateTo|https://github.com/I2Djs/I2Djs/wiki/API-Reference/_edit#elementanimateto]]
-* [[node]] // to access dom
-* [[remove]]
-* [[removeChild]]
+* [[animateTo|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementanimateto]]
+* [[node|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementnode]] // to access dom
+* [[remove|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementremove]]
+* [[removeChild|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementremoveChild]]
 * [[getAttribute]]
+* [[getStyle]]
 * [[translate]]
 * [[rotate]]
 * [[scale]]
