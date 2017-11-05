@@ -96,7 +96,7 @@ Accepts data array and elements selector, to perform join.
                              exit: function(exitData){
                                  this.fetchEls('circle',exitData).remove();
                              },
-                             retained: function(data) {
+                             update: function(data) {
                                  this.fetchEls('circle',data)
                              }
                      }
