@@ -164,7 +164,7 @@ Element Instance has the following methodes defined.
 * [[animateTo|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementanimateto]]
 * [[node|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementnode]] // to access dom
 * [[remove|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementremove]]
-* [[removeChild|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementremoveChild]]
+* [[removeChild|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementremovechild]]
 * [[getAttribute]]
 * [[getStyle]]
 * [[translate]]
