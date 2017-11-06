@@ -43,13 +43,15 @@ Creates elements, each for one data object, does not perform any join. Takes Con
                   }
               })
 ```
-#### renderer.fetchEl([[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]])
+#### renderer.fetchEl([[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]][,dataObject])
 Fetches one node from parent. It takes simple CSS-[[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]] as a input and returns [[Element||https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
+It also accepts data as an optional param. If specified, element binded with same dataObject will be retrieved. 
 ```Javascript
    var node = renderer.fetchEl(selector)
 ```
-#### renderer.fetchEls([[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]])
+#### renderer.fetchEls([[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]][,dataArray])
 Fetches nodes from parent. It takes simple CSS-[[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]] as a input and returns [[Elements|https://github.com/I2Djs/I2D/wiki/API-Reference#elements]] instance.
+It also accepts dataArray as an optional param. If specified, elements binded with dataArray will be retrieved.
 ```Javascript
    var nodes = renderer.fetchEl(selector)
 ```
