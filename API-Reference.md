@@ -167,7 +167,7 @@ Element Instance has the following methodes defined.
 * [[node|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementnode]] // to access dom
 * [[remove|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementremove]]
 * [[removeChild|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementremovechild]]
-* [[getAttribute]]
+* [[getAttr]]
 * [[getStyle]]
 * [[translate]]
 * [[rotate]]
