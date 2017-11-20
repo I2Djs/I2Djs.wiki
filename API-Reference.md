@@ -20,7 +20,7 @@ Creates element specified in the config. Takes [[config|https://github.com/I2Djs
                       x:0,
                       y:0
                   },
-                  styles:{
+                  style:{
                     fill:'red' //if its Canvas renderer, then it will be canvas style attr 'fillStyle'
                   }
               })
@@ -38,7 +38,7 @@ Creates elements, each for one data object, does not perform any join. Takes Con
                       x: function(d,i){return d*100},
                       y: function(d,i){return d*100}
                   },
-                  styles:{
+                  style:{
                     fill:'red' //if its Canvas renderer, then it will be canvas style attr 'fillStyle'
                   }
               })
@@ -90,7 +90,7 @@ Accepts data array and elements selector, to perform join.
                                                  cy:function(d){return d.id*10},
                                                  r:5
                                           },
-                                          styles:{
+                                          style:{
                                                  fillStyle:'red'
                                           }
                                 }); 
@@ -125,7 +125,7 @@ Api to perform transition from current state to targeted state. It accepts confi
                attr : {
                    r: 100
                },
-               styles : {
+               style : {
                    opacity: 0
                },
                end: function(){
@@ -190,7 +190,7 @@ Below is the sample config object for creating Element.
                       x:0,
                       y:0
                   },
-                  styles:{
+                  style:{
                     fill:'red' //if its Canvas renderer, then it will be canvas style attr 'fillStyle'
                   }
               }
