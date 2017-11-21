@@ -5,8 +5,8 @@ Creates SVG/Canvas layers respectively.
 SVGLayer takes only container CSS [[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]] as an input, where as CanvasLayer takes additional [[Canvas Layer]] config object as an input parameter, and returns [[renderer|https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
 
 ```Javascript
-   var SVGLayer = renderer.SVGLayer('#containerId')
-   var canvasLayer = renderer.CanvasLayer('#containerId',config)
+   var SVGLayer = i2d.SVGLayer('#containerId')
+   var canvasLayer = i2d.CanvasLayer('#containerId',config)
 ```
 
 #### renderer.createEl(config): 
@@ -74,8 +74,16 @@ To attach event handlers on elements. More details [[on|https://github.com/I2Djs
 ```
 
 #### element.join()
-Join performs set operation between data objects and selected nodes. If  
-Accepts data array and elements selector, to perform join.
+Join functionality lets you perform Datajoin between Data objects and Dom elements. It lets you defineEnter, exit, update actions for a given array. 
+It returns a join handler, using which you can perform Push, Pop , remove operations. Every operation triggers corresponding actions.
+ 
+<b> joinHndlr.Push(newDataArray) </b> It triggers Enter action
+
+<b> joinHndlr.pop() </b>  It triggers exit action for the poped data object
+
+<b> joinHndlr.remove(DataArray) </b>  It triggers exit action for the set of data nodes to be removed.
+
+
 ```Javascript
                 #.join(data,'circle',{
                          joinCond:function(d){
