@@ -1,11 +1,15 @@
 API
 ---
-#### renderer.SVGLayer(config)/.CanvasLayer(config):
+#### i2d.SVGLayer(config)/CanvasLayer(config):
 Creates SVG/Canvas layers respectively.
 SVGLayer takes only container CSS [[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]] as an input, where as CanvasLayer takes additional [[Canvas Layer]] config object as an input parameter, and returns [[renderer|https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
 
+SVG Layer
 ```Javascript
    var SVGLayer = i2d.SVGLayer('#containerId')
+```
+Canvas Layer
+```javascript
    var canvasLayer = i2d.CanvasLayer('#containerId',config)
 ```
 
