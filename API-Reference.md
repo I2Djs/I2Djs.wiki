@@ -69,6 +69,16 @@ Sets style to the element. It takes either single key,value pair or an object wi
 ```Javascript
    var nodes = element.setStyle(key,value);
 ```
+#### element.getAttr()
+To fetch DOM attribute value. It takes attribute name input, gives value as an output.
+```Javascript
+   var value = element.getAttr(key);
+```
+#### element.getStyle()
+To fetch DOM style value. It takes style property input, gives value as an output.
+```Javascript
+   var value = element.getStyle(key);
+```
 #### element.on(eventType,eventHndlr)
 To attach event handlers on elements. More details [[on|https://github.com/I2Djs/I2Djs/wiki/Events#oneventtype-eventhandler]]
 ```Javascript
@@ -182,8 +192,8 @@ Element Instance has the following methodes defined.
 * [[node|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementnode]] // to access dom
 * [[remove|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementremove]]
 * [[removeChild|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementremovechild]]
-* [[getAttr]]
-* [[getStyle]]
+* [[getAttr|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementgetattr]]
+* [[getStyle|https://github.com/I2Djs/I2Djs/wiki/API-Reference#elementgetstyle]]
 * [[translate]]
 * [[rotate]]
 * [[scale]]
