@@ -77,6 +77,9 @@ To attach event handlers on elements. More details [[on|https://github.com/I2Djs
              })
 ```
 
+Join - Actions
+---
+
 #### element.join()
 Join functionality lets you perform Datajoin between Data objects and Dom elements. It lets you defineEnter, exit, update actions for a given array. 
 It returns a join handler, using which you can perform Push, Pop , remove operations. Every operation triggers corresponding actions.
@@ -95,7 +98,7 @@ It returns a join handler, using which you can perform Push, Pop , remove operat
                          },
                          action:{
                              enter: function(data){
-                                 this.createEls(data,{
+                                 this.createEls(data.circle,{
                                           el:'circle',
                                           attr:{
                                                  cx:function(d){return d.id*10},
@@ -107,11 +110,11 @@ It returns a join handler, using which you can perform Push, Pop , remove operat
                                           }
                                 }); 
                              },
-                             exit: function(exitData){
-                                 this.fetchEls('circle',exitData).remove();
+                             exit: function(nodes){
+                                 nodes.circle.remove();
                              },
-                             update: function(data) {
-                                 this.fetchEls('circle',data)
+                             update: function(nodes) {
+                                 //nodes.circle
                              }
                      }
                 })
