@@ -2,19 +2,19 @@ API
 ---
 #### i2d.SVGLayer(config)/CanvasLayer(config):
 Creates SVG/Canvas layers respectively.
-SVGLayer takes only container CSS [[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]] as an input, where as CanvasLayer takes additional [[Canvas Layer]] config object as an input parameter, and returns [[renderer|https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
+[[Selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]] and [[Config|https://github.com/I2Djs/I2Djs/wiki/API-Reference#config]] as an input and returns [[renderer|https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
 
 SVG Layer
 ```Javascript
-   var SVGLayer = i2d.SVGLayer('#containerId')
+   var SVGLayer = i2d.SVGLayer('#containerId',config)
 ```
 Canvas Layer
 ```javascript
    var canvasLayer = i2d.CanvasLayer('#containerId',config)
 ```
 
-#### renderer.createEl(config): 
-Creates element specified in the config. Takes [[config|https://github.com/I2Djs/I2D/wiki/API-Reference#config]] as an input and returns [[Element|https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
+#### #.createEl(Props): 
+Creates element specified in the config. Takes [[Props|https://github.com/I2Djs/I2D/wiki/API-Reference#Props]] as an input and returns [[Element|https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
 ```Javascript
    var node = renderer.createEl({
                   el:'rect',
@@ -26,11 +26,15 @@ Creates element specified in the config. Takes [[config|https://github.com/I2Djs
                   },
                   style:{
                     fill:'red' //if its Canvas renderer, then it will be canvas style attr 'fillStyle'
-                  }
+                  },
+                  bbox: Boolean // Canvas API special property, to turn ON/OFF bounding box computations
               })
 ```
+Examples:
+* [Canvas Shapes](https://i2djs.github.io/I2Djs/examples/canvas/shapes.html) 
+* [SVG Shapes](https://i2djs.github.io/I2Djs/examples/svg/shapes.html)
 
-#### renderer.createEls(dataArray, config)
+#### #.createEls(dataArray, Props)
 Creates elements, each for one data object, does not perform any join. Takes Config object, values can be access function which receives data object as argument ,index and returns [[Elements|https://github.com/I2Djs/I2D/wiki/API-Reference#elements]] instance.
 ```Javascript
    var data = [1,2,3]
@@ -47,39 +51,39 @@ Creates elements, each for one data object, does not perform any join. Takes Con
                   }
               })
 ```
-#### renderer.fetchEl([[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]][,dataObject])
+#### #.fetchEl([[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]][,dataObject])
 Fetches one node from parent. It takes simple CSS-[[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]] as a input and returns [[Element||https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
 It also accepts data as an optional param. If specified, element binded with same dataObject will be retrieved. 
 ```Javascript
    var node = renderer.fetchEl(selector)
 ```
-#### renderer.fetchEls([[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]][,dataArray])
+#### #.fetchEls([[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]][,dataArray])
 Fetches nodes from parent. It takes simple CSS-[[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]] as a input and returns [[Elements|https://github.com/I2Djs/I2D/wiki/API-Reference#elements]] instance.
 It also accepts dataArray as an optional param. If specified, elements binded with dataArray will be retrieved.
 ```Javascript
    var nodes = renderer.fetchEl(selector)
 ```
-#### element.setAttr()
+#### #.setAttr()
 Sets attribute to the element. It takes either single key,value or an object with multiple key-value pairs.
 ```Javascript
    var nodes = element.setAttr(key,value);
 ```
-#### element.setStyle()
+#### #.setStyle()
 Sets style to the element. It takes either single key,value pair or an object with multiple key-value pairs.
 ```Javascript
    var nodes = element.setStyle(key,value);
 ```
-#### element.getAttr()
+#### #.getAttr()
 To fetch DOM attribute value. It takes attribute name input, gives value as an output.
 ```Javascript
    var value = element.getAttr(key);
 ```
-#### element.getStyle()
+#### #.getStyle()
 To fetch DOM style value. It takes style property input, gives value as an output.
 ```Javascript
    var value = element.getStyle(key);
 ```
-#### element.on(eventType,eventHndlr)
+#### #.on(eventType,eventHndlr)
 To attach event handlers on elements. More details [[on|https://github.com/I2Djs/I2Djs/wiki/Events#oneventtype-eventhandler]]
 ```Javascript
              element.on('click',function(data, event){ // if no data binded, then only event object.
@@ -87,20 +91,32 @@ To attach event handlers on elements. More details [[on|https://github.com/I2Djs
              })
 ```
 
+#### #.node()
+Api to fetch Dom node. Returns Dom object(SVG) and VDom node(Canvas).
+```Javascript
+   var node = element.node()
+```
+
+#### #.remove()
+Api to remove current element from the parent element.
+```Javascript
+       element.remove()
+```
+
+#### #.removeChild()
+Api to remove child from the parent element. Takes node instance as an argument.
+
+```Javascript
+       element.removeChild(elementChildInstance)
+```
+
 Join - Actions
 ---
 
-#### element.join()
+#### #.join()
 Join functionality lets you perform Datajoin between Data objects and Dom elements. It lets you defineEnter, exit, update actions for a given array. 
 It returns a join handler, using which you can perform Push, Pop , remove operations. Every operation triggers corresponding actions.
  
-<b> joinHndlr.Push(newDataArray) </b> It triggers Enter action
-
-<b> joinHndlr.pop() </b>  It triggers exit action for the poped data object
-
-<b> joinHndlr.remove(DataArray) </b>  It triggers exit action for the set of data nodes to be removed.
-
-
 ```Javascript
                 #.join(data,'circle',{
                          joinCond:function(d){
@@ -129,17 +145,31 @@ It returns a join handler, using which you can perform Push, Pop , remove operat
                      }
                 })
 ```
+### Action Methods
 
-#### element.animateTo()
-Api to perform transition from current state to targeted state. It accepts config object with multiple parameters.
+<b> joinHndlr.Push(newDataArray) </b> It triggers Enter action
+
+<b> joinHndlr.pop() </b>  It triggers exit action for the poped data object
+
+<b> joinHndlr.remove(DataArray) </b>  It triggers exit action for the set of data nodes to be removed.
+
+<b> joinHndlr.update(DataArray) </b>  It triggers update action for rest of the nodes.
+
+
+
+Animation
+---
+
+#### #.animateTo()
+Api to perform transition from current state to target state. It accepts config object with multiple parameters.
 
 * [[Duration]] - in milliseconds to perform the transition
 * [[easy]] - easing the transition
 * [[loop]] - Number of times animation should repeat.
 * [[direction]] - you can invert the transition i.e.. from specified Target to current state.
-* [[attr]] - Object with attribute key, value pairs.
-* [[styles]] - Object with styles key, value pairs.
-* [[end]] - call back function, will be called on completing the transition.
+* [[attr]] - Object with attribute (key, value) pairs.
+* [[styles]] - Object with styles (key, value) pairs.
+* [[end]] - callback function, will be called on completion of transition.
 
 ```Javascript
           circle.animateTo({
@@ -159,23 +189,20 @@ Api to perform transition from current state to targeted state. It accepts confi
            })
 ```
 
-#### element.node()
-Api to fetch Dom node. Returns Dom object(SVG) and VDom node(Canvas).
-```Javascript
-   var node = element.node()
-```
+#### #.animatePathTo()
+API to perform Path Animations.
 
-#### element.remove()
-Api to remove current element from the parent element.
-```Javascript
-       element.remove()
-```
-#### element.removeChild()
-Api to remove child from the parent element. Takes node instance as an argument.
+Examples:
+* [Path Animator](https://i2djs.github.io/I2Djs/examples/canvas/pathAnimator.html)
 
-```Javascript
-       element.removeChild(elementChildInstance)
-```
+#### #.morphTo()
+API to perform Path Morph.
+
+Examples:
+* [Path Morph Animator](https://i2djs.github.io/I2Djs/examples/canvas/pathMorph.html)
+
+Objects
+---
 
 #### Element
 Element Instance is a virtual representation of single vDom node. It is an API interface to interact with vDom node.
@@ -204,7 +231,7 @@ In addition with Element Instance methods, below methods are defined.
 
 * [[forEach]]
 
-#### Config
+#### Props
 Below is the sample config object for creating Element.
 ```
                 {
