@@ -201,6 +201,13 @@ API to perform Path Morph.
 Examples:
 * [Path Morph Animator](https://i2djs.github.io/I2Djs/examples/canvas/pathMorph.html)
 
+Animation-Chaining
+----
+#.sequenceChain()
+
+
+#.parallelChain()
+
 Objects
 ---
 
