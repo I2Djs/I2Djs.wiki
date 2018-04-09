@@ -8,7 +8,7 @@ Accepts eventType and eventHandler as an arguments. Eventhandler receives data o
 ```
 
 ## Drag
-DragEvent API is used to perform drag actions. To hold and drag elements on the layer. Drag action is subdivided into 3 stages - "dragStart", "drag", "dragEnd"
+DragEvent API is used to perform drag actions on layer. Drag action is subdivided into 3 stages - "dragStart", "drag", "dragEnd"
 
 #### dragObj.dragStart(function(){})
 Callback gets triggered only once, when drag starts.
