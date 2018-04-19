@@ -119,7 +119,7 @@ It returns a join handler, using which you can perform Push, Pop , remove operat
  
 ```Javascript
                 #.join(data,'circle',{
-                         joinCond:function(d){
+                         joinOn:function(d){
                              return d.id;
                          },
                          action:{
