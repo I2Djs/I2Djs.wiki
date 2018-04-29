@@ -25,13 +25,19 @@ npm install i2djs
 #### Layer Creation
 Lets create SVG Layer using below api. It accepts container ID as an input, gives renderer instance as an output. After the below step, we should see SVG element inside the provided container.
 
+##### SVG Layer
 ```javascript
 var layerRenderer = i2d.SVGLayer('#containerId', Config)
 ```
 
-Similarly, Canvas layer can be created as follows.
+##### Canvas Layer
 ```javascript
 var layerRenderer = i2d.CanvasLayer('#containerId', Config)
+```
+
+WebGL layer
+```javascript
+var layerRenderer = i2d.WebglLayer('#containerId', Config)
 ```
 
 ```
@@ -53,6 +59,28 @@ Lets use renderer instance to create shapes, animate attributes.. etc.
                   style:{
                     //Styles goes here
                     fill:'red' //if its Canvas renderer, then it will be canvas style attr 'fillStyle'
+                  }
+              })
+```
+#### WebGL Node creation
+```javascript
+  // Rects Group - shaderType: 'rects'
+  var RectsGroup = layerRenderer.createEl(
+                      el: 'group',
+                      shaderType: 'rects'
+                   )
+      // Only rect Elements can be appended to RectsGroup
+      RectsGroup.createEl({
+                  el:'rect',
+                  attr:{
+                      //Attributes goes here
+                      height:100,
+                      width:100,
+                      x:0,
+                      y:0
+                  },
+                  style:{
+                    fill:'red'
                   }
               })
 ```
