@@ -62,7 +62,7 @@ Lets use renderer instance to create shapes, animate attributes.. etc.
                   }
               })
 ```
-#### WebGL Node creation
+##### WebGL Node creation
 ```javascript
   // Rects Group - shaderType: 'rects'
   var RectsGroup = layerRenderer.createEl(
@@ -83,6 +83,25 @@ Lets use renderer instance to create shapes, animate attributes.. etc.
                     fill:'red'
                   }
               })
+```
+#### Animate Shape
+Attribute Animation can be performed easily using animateTo api
+```javascript
+rect.animateTo({
+               duration : 1000,
+               ease : 'easeInOutSin',
+               loop : 10,
+               direction : 'alternate'
+               attr : {
+                   width: 200
+               },
+               style : {
+                   opacity: 0
+               },
+               end: function(){
+                   this.remove();
+               }
+           })
 ```
 
 Resources
