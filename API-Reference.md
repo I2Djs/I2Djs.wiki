@@ -12,7 +12,10 @@ Canvas Layer
 ```javascript
    var canvasLayer = i2d.CanvasLayer('#containerId',config)
 ```
-
+WebGl Layer
+```javascript
+   var i2d.WebglLayer('#containerId', Config)
+```
 #### #.createEl(Props): 
 Creates element specified in the config. Takes [[Props|https://github.com/I2Djs/I2D/wiki/API-Reference#Props]] as an input and returns [[Element|https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
 ```Javascript
@@ -33,6 +36,7 @@ Creates element specified in the config. Takes [[Props|https://github.com/I2Djs/
 Examples:
 * [Canvas Shapes](https://i2djs.github.io/I2Djs/examples/canvas/shapes.html) 
 * [SVG Shapes](https://i2djs.github.io/I2Djs/examples/svg/shapes.html)
+* [WebGL Shapes](https://github.com/I2Djs/I2Djs/tree/gh-pages/examples/webGL)
 
 #### #.createEls(dataArray, Props)
 Creates elements, each for one data object, does not perform any join. Takes Config object, values can be access function which receives data object as argument ,index and returns [[Elements|https://github.com/I2Djs/I2D/wiki/API-Reference#elements]] instance.
