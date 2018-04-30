@@ -14,7 +14,7 @@ Canvas Layer
 ```
 WebGl Layer
 ```javascript
-   var i2d.WebglLayer('#containerId', Config)
+   var webglLayer = i2d.WebglLayer('#containerId', Config)
 ```
 #### #.createEl(Props): 
 Creates element specified in the config. Takes [[Props|https://github.com/I2Djs/I2D/wiki/API-Reference#Props]] as an input and returns [[Element|https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
