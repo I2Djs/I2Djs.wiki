@@ -6,15 +6,15 @@ Creates SVG/Canvas layers respectively.
 
 SVG Layer
 ```Javascript
-   var SVGLayer = i2d.SVGLayer('#containerId',config)
+   var SVGLayer = i2d.SVGLayer('#containerId',SvgConfig)
 ```
 Canvas Layer
 ```javascript
-   var canvasLayer = i2d.CanvasLayer('#containerId',config)
+   var canvasLayer = i2d.CanvasLayer('#containerId',CanvasConfig)
 ```
 WebGl Layer
 ```javascript
-   var webglLayer = i2d.WebglLayer('#containerId', Config)
+   var webglLayer = i2d.WebglLayer('#containerId', WebglConfig)
 ```
 #### #.createEl(Props): 
 Creates element specified in the config. Takes [[Props|https://github.com/I2Djs/I2D/wiki/API-Reference#Props]] as an input and returns [[Element|https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
