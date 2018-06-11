@@ -5,22 +5,25 @@ I2D provides set of layer creation API's to create contextual instances for **SV
 
 Multiple layers of different contexts can be combined to build composite scenes. Layers will be arranged on top of each other in the creation order. I2d implements **mini Virtual Dom** for each layer. All the API interactions will be carried out on V-Dom, same will be reflected to the Dom in the respective **FrameRefreshCycle**.
 
-### SVG Layer
+#### SVG Layer
 ```Javascript
    var SVGLayer = i2d.SVGLayer('#containerId',SvgConfig)
 ```
-### Canvas Layer
+#### Canvas Layer
 ```javascript
    var canvasLayer = i2d.CanvasLayer('#containerId',CanvasConfig)
 ```
-### WebGl Layer
+#### WebGl Layer
 ```javascript
    var webglLayer = i2d.WebglLayer('#containerId', WebglConfig)
 ```
 [[Selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]] and [[Config|https://github.com/I2Djs/I2Djs/wiki/API-Reference#config]] as an input and returns [[renderer|https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
 
+## Element Creation
 #### #.createEl(Props): 
-Creates element specified in the config. Takes [[Props|https://github.com/I2Djs/I2D/wiki/API-Reference#Props]] as an input and returns [[Element|https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
+**createEl()** creates element of specified 'el' type with 'attr' attributes and 'style' properties. Please refer to the **components** for context based support.
+
+Takes [[Props|https://github.com/I2Djs/I2D/wiki/API-Reference#Props]] as an input and returns [[Element|https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
 ```Javascript
    var node = renderer.createEl({
                   el:'rect',
