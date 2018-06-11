@@ -15,4 +15,11 @@ Multiple layers of different contexts can be combined to build composite scenes.
 ```javascript
    var webglLayer = i2d.WebglLayer('#containerId', WebglConfig)
 ```
+
+## Destroy
+**#.destroy()** method destroys the layer instance by removing the respective Layer DOM along with the removal of mini V-Dom from the V-Dom pool.
+```javascript
+canvasLayerInstance.destroy()
+```
+
 [[Selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]] and [[Config|https://github.com/I2Djs/I2Djs/wiki/API-Reference#config]] as an input and returns [[renderer|https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
