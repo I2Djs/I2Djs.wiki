@@ -1,21 +1,24 @@
 API
 ---
-#### i2d.SVGLayer(config)/CanvasLayer(config):
-Creates SVG/Canvas layers respectively.
-[[Selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]] and [[Config|https://github.com/I2Djs/I2Djs/wiki/API-Reference#config]] as an input and returns [[renderer|https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
+## Layers:
+I2D provides set of layer creation API's to create contextual instances for **SVG**, **Canvas** & **WebGL**. API accepts containerId and config as an input. Layer will be created under the provided Div #containerId.
 
-SVG Layer
+Multiple layers of different contexts can be combined to build composite scenes. Layers will be arranged on top of each other in the creation order. I2d implements **mini Virtual Dom** for each layer. All the API interactions will be carried out on V-Dom, same will be reflected to the Dom in the respective **FrameRefreshCycle**.
+
+### SVG Layer
 ```Javascript
    var SVGLayer = i2d.SVGLayer('#containerId',SvgConfig)
 ```
-Canvas Layer
+### Canvas Layer
 ```javascript
    var canvasLayer = i2d.CanvasLayer('#containerId',CanvasConfig)
 ```
-WebGl Layer
+### WebGl Layer
 ```javascript
    var webglLayer = i2d.WebglLayer('#containerId', WebglConfig)
 ```
+[[Selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]] and [[Config|https://github.com/I2Djs/I2Djs/wiki/API-Reference#config]] as an input and returns [[renderer|https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
+
 #### #.createEl(Props): 
 Creates element specified in the config. Takes [[Props|https://github.com/I2Djs/I2D/wiki/API-Reference#Props]] as an input and returns [[Element|https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
 ```Javascript
@@ -164,16 +167,24 @@ It returns a join handler, using which you can perform Push, Pop , remove operat
 Animation
 ---
 
-#### #.animateTo()
+## #.animateTo()
 Api to perform transition from current state to target state. It accepts config object with multiple parameters.
 
-* [[Duration]] - in milliseconds to perform the transition
-* [[easy]] - easing the transition
-* [[loop]] - Number of times animation should repeat.
-* [[direction]] - you can invert the transition i.e.. from specified Target to current state.
-* [[attr]] - Object with attribute (key, value) pairs.
-* [[styles]] - Object with styles (key, value) pairs.
-* [[end]] - callback function, will be called on completion of transition.
+### Duration [optional] -
+   The number of milliseconds animation takes place to complete. Default is 0
+### Ease [optional] - 
+   The rate of the animation's change over time. Accepts the predefined values - <b> 'easeOutQuad', 'easeInQuad', 'easeInOutQuad', 'easeInCubic', 'easeOutCubic', 'easeInOutCubic', 'easeInSin', 'easeOutSin', 'easeInOutSin'
+      'bounce', 'linear', 'elastic' </b> and custom. Defaults to 'linear'.
+### Loop [optional] -
+ The Number of times animation should repeat. Defaults to 1.
+### Direction [optional] -
+ Animation direction can be controlled based on the following values - <b>'normal'</b> (forward) , <b>'reverse'</b> (backward) and <b>'alternate'</b> (direction changes after every iteration)
+### attr [optional] -
+ The object to specify the target state of the attributes. Every attribute will be animated from the current state to the specified state in the specified duration. Object with attribute (key, value) pairs.
+### Style [optional] -
+The object to specify the target state of the Style properties. Every style property will be animated from the current state to the specified state in the specified duration. Object with attribute (key, value) pairs.
+### end [optional] -
+The specified function will be called on completion of the animation.
 
 ```Javascript
           circle.animateTo({
