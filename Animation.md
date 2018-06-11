@@ -1,7 +1,7 @@
 Animation
 ---
 
-## #.animateTo()
+### #.animateTo()
 Api to perform transition from current state to target state. It accepts config object with multiple parameters.
 
 ### Duration [optional] -
