@@ -2,12 +2,12 @@ I2Djs
 ----
 Resources
 ---
-* [Layers](https://github.com/I2djs/I2D/wiki/Layers)
-* [Shape Creation](https://github.com/I2djs/I2D/wiki/API-Reference)
-* [Animation](https://github.com/I2djs/I2D/wiki/Animation)
-* [Events](https://github.com/I2djs/I2D/wiki/Events)
-* [Path](https://github.com/I2djs/I2D/wiki/Path)
-* [WebGL-Shaders](https://github.com/I2djs/I2D/wiki/WebGL-Shaders)
+* [Layers API](https://github.com/I2djs/I2D/wiki/Layers)
+* [Elements API](https://github.com/I2djs/I2D/wiki/API-Reference)
+* [Animation API ](https://github.com/I2djs/I2D/wiki/Animation)
+* [Events API](https://github.com/I2djs/I2D/wiki/Events)
+* [Path API](https://github.com/I2djs/I2D/wiki/Path)
+* [WebGL-Shaders API](https://github.com/I2djs/I2D/wiki/WebGL-Shaders)
 
 Examples:
 ---
