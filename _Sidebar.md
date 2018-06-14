@@ -1,4 +1,4 @@
-API - Integrated2D js
+API-Integrated2D
 ---
 
 * [Layers API](https://github.com/I2djs/I2D/wiki/Layers)
