@@ -2,10 +2,10 @@ Animation
 ---
 
 ### .animateTo()
-Api to perform transition from current state to target state. It accepts config object with multiple parameters.
+Api to perform transition of one or more elements from current state to target state in a given duration(ms). 
 
 #### * Duration [optional] -
-   The number of milliseconds animation takes place to complete. Default is 0
+   The number of milliseconds animation takes place to complete. Default is 0.
 #### * Ease [optional] - 
    The rate of the animation's change over time. Accepts the predefined values - <b> 'easeOutQuad', 'easeInQuad', 'easeInOutQuad', 'easeInCubic', 'easeOutCubic', 'easeInOutCubic', 'easeInSin', 'easeOutSin', 'easeInOutSin'
       'bounce', 'linear', 'elastic' </b> and custom. Defaults to 'linear'.
@@ -38,13 +38,13 @@ The specified function will be called on completion of the animation.
            })
 ```
 
-#### .animatePathTo()
+### .animatePathTo()
 API to perform Path Animations.
 
 Examples:
 * [Path Animator](https://i2djs.github.io/I2Djs/examples/canvas/pathAnimator.html)
 
-#### .morphTo()
+### .morphTo()
 API to perform Path Morph.
 
 Examples:
