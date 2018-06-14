@@ -1,5 +1,3 @@
-I2Djs
-----
 Resources
 ---
 * [Layers API](https://github.com/I2djs/I2D/wiki/Layers)
