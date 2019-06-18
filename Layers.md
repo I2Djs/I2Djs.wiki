@@ -1,7 +1,7 @@
 ## Layers:
-I2D provides set of layer creation API's to create contextual instances for **SVG**, **Canvas** & **WebGL**. API accepts containerId and config as an input. Layer will be created under the provided Div #containerId.
+I2D provides a set of layer creation API's to create contextual instances for **SVG**, **Canvas** & **WebGL**. API accepts containerId and config as an input. A layer will be created under the provided Div #containerId.
 
-Multiple layers of different contexts can be combined to build composite scenes. Layers will be arranged on top of each other in the creation order. I2d implements **mini Virtual Dom** for each layer. All the API interactions will be carried out on V-Dom, same will be reflected to the Dom in the respective **FrameRefreshCycle**.
+Multiple layers of different contexts can be combined to build composite scenes. Layers will be arranged on top of each other in the creation order. I2d implements **mini Virtual Dom** for each layer. All the API interactions will be carried out on V-Dom, the same will be reflected in the Dom in the respective **FrameRefreshCycle**.
 
 #### SVG Layer
 ```Javascript
