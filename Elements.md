@@ -27,7 +27,7 @@ Examples:
 * [WebGL Shapes](https://github.com/I2Djs/I2Djs/tree/gh-pages/examples/webGL)
 
 #### #.createEls(dataArray, Props)
-Creates elements, each for one data object, does not perform any join. Takes Config object, values can be access function which receives data object as argument ,index and returns [[Elements|https://github.com/I2Djs/I2D/wiki/API-Reference#elements]] instance.
+Creates elements, each for one data object, does not perform any join. Takes the Config object, values can be access function which receives data object as argument, index and returns [[Elements|https://github.com/I2Djs/I2D/wiki/API-Reference#elements]] instance.
 ```Javascript
    var data = [1,2,3]
    var node = renderer.createEls(data, {
@@ -45,13 +45,13 @@ Creates elements, each for one data object, does not perform any join. Takes Con
 ```
 #### #.fetchEl([[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]][,dataObject])
 Fetches one node from parent. It takes simple CSS-[[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]] as a input and returns [[Element||https://github.com/I2Djs/I2D/wiki/API-Reference#element]] instance.
-It also accepts data as an optional param. If specified, element binded with same dataObject will be retrieved. 
+It also accepts data as an optional param. If specified, the element bound with the same data object will be retrieved. 
 ```Javascript
    var node = renderer.fetchEl(selector)
 ```
 #### #.fetchEls([[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]][,dataArray])
 Fetches nodes from parent. It takes simple CSS-[[selector|https://github.com/I2Djs/I2Djs/wiki/API-Reference#selector]] as a input and returns [[Elements|https://github.com/I2Djs/I2D/wiki/API-Reference#elements]] instance.
-It also accepts dataArray as an optional param. If specified, elements binded with dataArray will be retrieved.
+It also accepts dataArray as an optional param. If specified, elements bound with dataArray will be retrieved.
 ```Javascript
    var nodes = renderer.fetchEl(selector)
 ```
@@ -105,7 +105,7 @@ Objects
 ---
 
 #### Element
-Element Instance is a virtual representation of single vDom node. It is an API interface to interact with vDom node.
+Element Instance is a virtual representation of a single vDom node. It is an API interface to interact with the VDom node.
 Element Instance has the following methodes defined.
 * [[createEl|https://github.com/I2Djs/I2Djs/wiki/API-Reference#renderercreateelconfig]]
 * [[createEls|https://github.com/I2Djs/I2Djs/wiki/API-Reference#renderercreateelsdataarray-config]]
@@ -126,8 +126,8 @@ Element Instance has the following methodes defined.
 * [[scale]]
 
 #### Elements
-Elements Instance is a virtual representation of collection of one or more vDom nodes. It is an API interface to interact with vDom nodes collection.
-In addition with Element Instance methods, below methods are defined.
+Elements Instance is a virtual representation of a collection of one or more vDom nodes. It is an API interface to interact with VDom nodes collection.
+In addition to Element Instance methods, the below methods are defined.
 
 * [[forEach]]
 
