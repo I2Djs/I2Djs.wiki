@@ -27,7 +27,7 @@ Examples:
 ## To Begin
 
 #### Layer Creation
-Lets create SVG Layer using below api. It accepts container ID as an input, gives renderer instance as an output. After the below step, we should see SVG element inside the provided container.
+Let's create SVG Layer using the below API. It accepts container ID as an input, gives the renderer instance as an output. After the below step, we should see the SVG element inside the provided container.
 
 ##### SVG Layer
 ```javascript
@@ -45,11 +45,11 @@ var layerRenderer = i2d.WebglLayer('#containerId', Config)
 ```
 
 ```
-Note :- We can create many layers. Every layer internally will be represented as a mini Virtual Dom (For efficient rendering)
+Note:- We can create many layers. Every layer internally will be represented as a mini Virtual Dom (For efficient rendering)
 ```
 
 #### Create Shape
-Lets use renderer instance to create shapes, animate attributes.. etc.
+Let's use renderer instance to create shapes, animate attributes.. etc.
 ```javascript
   layerRenderer.createEl({
                   el:'rect',
@@ -111,5 +111,5 @@ rect.animateTo({
 
 ### Support & Compatibility
 
-It supports Universal Module Definition(UMD)(AMD,CommonJS and vanilla environments) , based on the environment it can be imported accordingly.
+It supports Universal Module Definition(UMD)(AMD, CommonJS and vanilla environments), based on the environment it can be imported accordingly.
 It is compatible with all modern browsers.
