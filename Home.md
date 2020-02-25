@@ -31,17 +31,17 @@ Let's create SVG Layer using the below API. It accepts container ID as an input,
 
 ##### SVG Layer
 ```javascript
-var layerRenderer = i2d.SVGLayer('#containerId', Config)
+var layerRenderer = i2d.svgLayer('#containerId', Config)
 ```
 
 ##### Canvas Layer
 ```javascript
-var layerRenderer = i2d.CanvasLayer('#containerId', Config)
+var layerRenderer = i2d.canvasLayer('#containerId', Config)
 ```
 
 WebGL layer
 ```javascript
-var layerRenderer = i2d.WebglLayer('#containerId', Config)
+var layerRenderer = i2d.webglLayer('#containerId', Config)
 ```
 
 ```
